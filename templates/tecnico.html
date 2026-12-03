@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPAMOTOR'S | Hoja Multipunto Técnico</title>
+   <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen pb-16">
+    <nav class="bg-zinc-900 border-b border-zinc-800 px-5 py-4 flex justify-between items-center sticky top-0 z-20">
+        <div>
+            <span class="font-black text-lg text-amber-500 tracking-tight">SIPAMOTOR'S</span>
+            <span class="text-xs text-zinc-400 block">Técnico: <strong class="text-white">{{ tecnico.nombre_completo }}</strong></span>
+        </div>
+        <a href="/logout" class="text-xs bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 px-3.5 py-2 rounded-xl font-semibold">Cerrar Sesión</a>
+    </nav>
+
+    <div class="max-w-3xl mx-auto p-4 space-y-8 mt-3">
+        {% if not vehiculos %}
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-10 text-center">
+            <p class="text-emerald-400 font-bold text-xl">¡Todo al día!</p>
+            <p class="text-zinc-400 text-sm mt-1">No tienes vehículos pendientes en tu bahía de servicio.</p>
+        </div>
+        {% endif %}
+
+        {% for auto in vehiculos %}
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="bg-zinc-800/50 p-5 border-b border-zinc-800 flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl font-black text-white">{{ auto.modelo }}</h2>
+                    <p class="text-xs text-amber-400 font-mono mt-0.5">PLACAS: {{ auto.placas }} • KM: {{ auto.kilometraje }} • CLIENTE: {{ auto.cliente }}</p>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                    {{ auto.estatus }}
+                </span>
+            </div>
+
+            <div class="p-5">
+                <div class="bg-red-950/30 border border-red-900/50 rounded-2xl p-4 mb-6">
+                    <span class="text-xs font-bold text-red-400 uppercase tracking-wider block">Motivo de Ingreso / Falla Reportada:</span>
+                    <p class="text-sm text-red-100 mt-1">{{ auto.falla_reportada }}</p>
+                </div>
+
+                <form action="/guardar-checklist/{{ auto.id }}" method="post" class="space-y-6">
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4">
+                        <label class="block text-xs font-bold uppercase text-amber-400 tracking-wider mb-3">1. Actualizar Estatus del Vehículo</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="estatus" value="En Revisión" class="peer sr-only" {% if auto.estatus == 'En Revisión' %}checked{% endif %}>
+                                <div class="text-center py-2.5 px-2 rounded-xl border border-zinc-800 text-xs font-bold text-zinc-400 peer-checked:bg-sky-500/20 peer-checked:border-sky-500 peer-checked:text-sky-400 transition">En Revisión</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="estatus" value="En Reparación" class="peer sr-only" {% if auto.estatus == 'En Reparación' %}checked{% endif %}>
+                                <div class="text-center py-2.5 px-2 rounded-xl border border-zinc-800 text-xs font-bold text-zinc-400 peer-checked:bg-amber-500/20 peer-checked:border-amber-500 peer-checked:text-amber-400 transition">En Reparación</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="estatus" value="Finalizado" class="peer sr-only" {% if auto.estatus == 'Finalizado' %}checked{% endif %}>
+                                <div class="text-center py-2.5 px-2 rounded-xl border border-zinc-800 text-xs font-bold text-zinc-400 peer-checked:bg-emerald-500/20 peer-checked:border-emerald-500 peer-checked:text-emerald-400 transition">Finalizado</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    {% set secciones = [
+                        ('2. Inspección Visual Exterior e Interior', [
+                            ('carroceria_golpes', 'Carrocería, fascia y golpes previos', auto.checklist.carroceria_golpes),
+                            ('cristales_espejos', 'Parabrisas, cristales y espejos', auto.checklist.cristales_espejos),
+                            ('luces_exteriores', 'Luces (altas, bajas, frenos, direccionales)', auto.checklist.luces_exteriores),
+                            ('limpiaparabrisas', 'Plumillas limpiaparabrisas y chisgueteros', auto.checklist.limpiaparabrisas),
+                            ('testigos_tablero', 'Testigos de advertencia en tablero', auto.checklist.testigos_tablero)
+                        ]),
+                        ('3. Niveles, Fluidos y Bajo Cofre', [
+                            ('aceite_motor', 'Nivel y viscosidad de aceite de motor', auto.checklist.aceite_motor),
+                            ('liquido_anticongelante', 'Nivel y estado de líquido anticongelante', auto.checklist.liquido_anticongelante),
+                            ('liquido_frenos', 'Nivel y humedad de líquido de frenos', auto.checklist.liquido_frenos),
+                            ('aceite_direccion_transmision', 'Aceite de dirección hidráulica / transmisión', auto.checklist.aceite_direccion_transmision),
+                            ('bandas_mangueras', 'Banda de accesorios, mangueras y fugas', auto.checklist.bandas_mangueras)
+                        ]),
+                        ('4. Frenos, Suspensión y Neumáticos', [
+                            ('balatas_delanteras_traseras', 'Vida útil de balatas delanteras y traseras', auto.checklist.balatas_delanteras_traseras),
+                            ('discos_rotores', 'Desgaste y cristalización de discos/rotores', auto.checklist.discos_rotores),
+                            ('amortiguadores_bases', 'Amortiguadores, resortes y bases', auto.checklist.amortiguadores_bases),
+                            ('rotulas_terminales', 'Rótulas, bujes y terminales de dirección', auto.checklist.rotulas_terminales),
+                            ('desgaste_presion_llantas', 'Desgaste de banda y presión PSI de llantas', auto.checklist.desgaste_presion_llantas)
+                        ]),
+                        ('5. Sistema Eléctrico y Diagnóstico', [
+                            ('bateria_voltaje', 'Voltaje de batería y limpieza de bornes', auto.checklist.bateria_voltaje),
+                            ('alternador_carga', 'Sistema de carga y alternador', auto.checklist.alternador_carga),
+                            ('sistema_escape', 'Tubería de escape, catalizador y soportes', auto.checklist.sistema_escape),
+                            ('aire_acondicionado', 'Enfriamiento de aire acondicionado y filtro cabina', auto.checklist.aire_acondicionado),
+                            ('escaneo_obd2', 'Escaneo electrónico de códigos OBD2', auto.checklist.escaneo_obd2)
+                        ])
+                    ] %}
+
+                    {% for titulo_sec, items in secciones %}
+                    <div class="space-y-2.5">
+                        <h3 class="text-xs font-bold uppercase text-amber-400 tracking-wider pt-2">{{ titulo_sec }}</h3>
+                        {% for campo, nombre, valor in items %}
+                        <div class="bg-zinc-950/80 border border-zinc-800/80 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="text-sm font-medium text-zinc-200">{{ nombre }}</span>
+                            <div class="grid grid-cols-3 gap-1.5 sm:w-64 shrink-0">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="{{ campo }}" value="Bueno" class="peer sr-only" {% if valor == 'Bueno' %}checked{% endif %}>
+                                    <div class="text-center py-1.5 rounded-lg border border-zinc-800 text-[11px] font-bold text-zinc-500 peer-checked:bg-emerald-500/20 peer-checked:border-emerald-500 peer-checked:text-emerald-400 transition">BUENO</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="{{ campo }}" value="Regular" class="peer sr-only" {% if valor == 'Regular' %}checked{% endif %}>
+                                    <div class="text-center py-1.5 rounded-lg border border-zinc-800 text-[11px] font-bold text-zinc-500 peer-checked:bg-amber-500/20 peer-checked:border-amber-500 peer-checked:text-amber-400 transition">REGULAR</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="{{ campo }}" value="Malo" class="peer sr-only" {% if valor == 'Malo' %}checked{% endif %}>
+                                    <div class="text-center py-1.5 rounded-lg border border-zinc-800 text-[11px] font-bold text-zinc-500 peer-checked:bg-red-500/20 peer-checked:border-red-500 peer-checked:text-red-400 transition">MALO</div>
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-4">
+            <h3 class="text-xs font-bold uppercase text-amber-400 tracking-wider">6. Bitácora Técnica de Servicio</h3>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1">Diagnóstico Técnico (¿Qué falla se encontró en el vehículo?)</label>
+                            <textarea name="diagnostico_encontrado" rows="2" placeholder="Ej. Se detectó fuga en bomba de agua y balatas delanteras al 10%..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500">{{ auto.checklist.diagnostico_encontrado }}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1">Reparación Realizada y Refacciones Instaladas</label>
+                            <textarea name="reparacion_realizada" rows="3" placeholder="Ej. Se reemplazó bomba de agua, se instaló juego de balatas cerámicas y se purgó sistema..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500">{{ auto.checklist.reparacion_realizada }}</textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-black py-4 rounded-2xl text-sm uppercase tracking-wider transition shadow-lg shadow-amber-500/20">
+                        Guardar Inspección y Actualizar Estatus
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>            
