@@ -48,7 +48,9 @@ def logout():
 @app.get("/admin-panel", response_class=HTMLResponse)
 def admin_panel(request: Request, db: Session = Depends(get_db)):
     user_id = request.cookies.get("user_id")
-    user = db.query(Usuario).filter(Usuario.id == user_id, Usuario.rol == "admin").first()
+    if not user_id or not user_id.isdigit():
+        return RedirectResponse(url="/", status_code=303)
+    user = db.query(Usuario).filter(Usuario.id == int(user_id), Usuario.rol == "admin").first()
     if not user:
         return RedirectResponse(url="/", status_code=303)
     
@@ -89,7 +91,9 @@ def resolver_autorizacion(vehiculo_id: int, decision: str = Form(...), db: Sessi
 @app.get("/mi-taller", response_class=HTMLResponse)
 def panel_tecnico(request: Request, db: Session = Depends(get_db)):
     user_id = request.cookies.get("user_id")
-    user = db.query(Usuario).filter(Usuario.id == user_id).first()
+    if not user_id or not user_id.isdigit():
+        return RedirectResponse(url="/", status_code=303)
+    user = db.query(Usuario).filter(Usuario.id == int(user_id)).first()
     if not user:
         return RedirectResponse(url="/", status_code=303)
     
