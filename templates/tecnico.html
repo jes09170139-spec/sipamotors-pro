@@ -127,13 +127,11 @@
                             <textarea name="reparacion_realizada" rows="3" placeholder="Ej. Se reemplazó bomba de agua, se instaló juego de balatas cerámicas...">{{ auto.checklist.reparacion_realizada }}</textarea>
                         </div>
 
-                        <div style="border-top: 1px solid #27272a; padding-top: 1rem; margin-top: 0.5rem;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                                <label class="text-amber-400" style="font-weight: bold;">Solicitud de Autorización (Piezas extra o desarme adicional)</label>
+                       <div class="caja-autorizacion">
+                            <div class="fila-autorizacion">
+                                <label class="text-amber-400">Solicitud de Autorización (Piezas extra o desarme adicional)</label>
                                 {% if auto.checklist.estado_autorizacion != 'Sin Solicitud' %}
-                                <span style="font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 800; background: rgba(245,158,11,0.2); color: #fbbf24;">
-                                    {{ auto.checklist.estado_autorizacion }}
-                                </span>
+                                <span class="badge-auth">{{ auto.checklist.estado_autorizacion }}</span>
                                 {% endif %}
                             </div>
                             <textarea name="solicitud_extra" rows="2" placeholder="Ej. Se requiere autorizar cambio de retén de cigüeñal y bajar cárter...">{{ auto.checklist.solicitud_extra }}</textarea>
@@ -147,4 +145,4 @@
         {% endfor %}
     </div>
 </body>
-</html>                     
+</html>
