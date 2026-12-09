@@ -1,77 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPAMOTOR'S | Panel Ejecutivo</title>
     <link rel="stylesheet" href="/static/estilos.css">
-    <script src="/static/tailwind.js"></script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen pb-16">
     <nav class="bg-zinc-900 border-b border-zinc-800 px-6 py-4 flex justify-between items-center sticky top-0 z-20">
-        <span class="font-black text-xl text-amber-500 tracking-tight">SIPAMOTOR'S <span class="text-white font-normal text-sm">| Control Ejecutivo</span></span>
-        <div class="flex items-center gap-3">
-            <button onclick="document.getElementById('modalQR').classList.remove('hidden')" class="text-xs bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 px-3.5 py-2 rounded-xl font-bold">
+        <span class="font-black text-xl text-amber-500 tracking-tight" style="font-weight: 900; font-size: 1.25rem;">SIPAMOTOR'S <span style="color: #ffffff; font-weight: normal; font-size: 0.85rem;">| Control Ejecutivo</span></span>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button onclick="document.getElementById('modalQR').classList.remove('hidden')" style="background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); padding: 0.45rem 0.9rem; border-radius: 0.6rem; font-size: 0.75rem; font-weight: bold; cursor: pointer;">
                 Mostrar Código QR
             </button>
-            <a href="/logout" class="text-xs bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 px-3.5 py-2 rounded-xl font-semibold">Salir</a>
+            <a href="/logout">Salir</a>
         </div>
     </nav>
 
-    <div id="modalQR" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 max-w-sm w-full text-center relative">
-            <button onclick="document.getElementById('modalQR').classList.add('hidden')" class="absolute top-4 right-4 text-zinc-400 hover:text-white font-bold">✕</button>
-            <h3 class="text-lg font-black text-amber-500 mb-1">Acceso Rápido Taller</h3>
-            <p class="text-xs text-zinc-400 mb-5">Escanea este QR con la cámara de tu celular para ingresar directo</p>
-            <div class="bg-white p-4 rounded-2xl inline-block mb-4">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data={{ base_url }}" alt="QR Acceso" class="w-48 h-48">
+    <div id="modalQR" class="hidden">
+        <div class="bg-zinc-900" style="max-width: 22rem; width: 100%; text-align: center; position: relative; padding: 2rem;">
+            <button onclick="document.getElementById('modalQR').classList.add('hidden')" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: #a1a1aa; font-weight: bold; cursor: pointer;">✕</button>
+            <h3 class="text-amber-500" style="font-size: 1.1rem; font-weight: 900; margin-bottom: 0.25rem;">Acceso Rápido Taller</h3>
+            <p class="text-zinc-400" style="margin-bottom: 1.25rem;">Escanea este QR con la cámara de tu celular para ingresar directo</p>
+            <div style="background: #ffffff; padding: 1rem; border-radius: 1rem; display: inline-block; margin-bottom: 1rem;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data={{ base_url }}" alt="QR Acceso" style="width: 180px; height: 180px;">
             </div>
-            <p class="text-[11px] font-mono text-zinc-400 break-all bg-zinc-950 p-2 rounded-lg">{{ base_url }}</p>
+            <p class="text-zinc-400" style="font-size: 0.7rem; font-family: monospace; word-break: break-all; background: #09090b; padding: 0.5rem; border-radius: 0.5rem;">{{ base_url }}</p>
         </div>
     </div>
 
-    <div class="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 mt-2">
-        <div class="lg:col-span-4 space-y-6">
-            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-                <h2 class="text-base font-black text-white uppercase tracking-wider mb-4">1. Ingresar Vehículo a Taller</h2>
-                <form action="/crear-orden" method="post" class="space-y-3">
-                    <input type="text" name="modelo" placeholder="Vehículo (Ej. Nissan Sentra 2021)" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm">
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" name="placas" placeholder="Placas" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm">
-                        <input type="text" name="kilometraje" placeholder="Kilometraje" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm">
+    <div class="max-w-7xl">
+        <div>
+            <div class="bg-zinc-900">
+                <h2 style="font-size: 0.95rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem;">1. Ingresar Vehículo a Taller</h2>
+                <form action="/crear-orden" method="post">
+                    <input type="text" name="modelo" placeholder="Vehículo (Ej. Nissan Sentra 2021)" required>
+                    <div class="grid-cols-2">
+                        <input type="text" name="placas" placeholder="Placas" required>
+                        <input type="text" name="kilometraje" placeholder="Kilometraje" required>
                     </div>
-                    <input type="text" name="cliente" placeholder="Nombre del Propietario" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm">
-                    <textarea name="falla" placeholder="Falla reportada por el cliente..." rows="2" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+                    <input type="text" name="cliente" placeholder="Nombre del Propietario" required>
+                    <textarea name="falla" placeholder="Falla reportada por el cliente..." rows="2" required></textarea>
                     <div>
-                        <label class="text-xs text-zinc-400 block mb-1">Asignar Técnico Responsable</label>
-                        <select name="tecnico_id" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-amber-400 font-semibold">
+                        <label class="text-zinc-400" style="display: block;">Asignar Técnico Responsable</label>
+                        <select name="tecnico_id" required style="color: #fbbf24; font-weight: 600;">
                             {% for tec in tecnicos %}
                             <option value="{{ tec.id }}">{{ tec.nombre_completo }} ({{ tec.especialidad }})</option>
                             {% endfor %}
                         </select>
                     </div>
-                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold py-3 rounded-xl text-sm transition">Crear Orden de Servicio</button>
+                    <button type="submit">Crear Orden de Servicio</button>
                 </form>
             </div>
 
-            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
-                <h2 class="text-base font-black text-white uppercase tracking-wider mb-4">2. Registrar Nuevo Técnico</h2>
-                <form action="/crear-tecnico" method="post" class="space-y-3">
-                    <input type="text" name="nombre_completo" placeholder="Nombre Completo del Mecánico" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm">
-                    <input type="text" name="especialidad" placeholder="Especialidad (Ej. Frenos y Suspensión)" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm">
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" name="username" placeholder="Usuario acceso" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm">
-                        <input type="text" name="password" placeholder="Contraseña" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm">
+            <div class="bg-zinc-900">
+                <h2 style="font-size: 0.95rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem;">2. Registrar Nuevo Técnico</h2>
+                <form action="/crear-tecnico" method="post">
+                    <input type="text" name="nombre_completo" placeholder="Nombre Completo del Mecánico" required>
+                    <input type="text" name="especialidad" placeholder="Especialidad (Ej. Frenos y Suspensión)" required>
+                    <div class="grid-cols-2">
+                        <input type="text" name="username" placeholder="Usuario acceso" required>
+                        <input type="text" name="password" placeholder="Contraseña" required>
                     </div>
-                    <button type="submit" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-2.5 rounded-xl text-sm transition">Dar de Alta Técnico</button>
+                    <button type="submit" style="background: #27272a; color: #ffffff;">Dar de Alta Técnico</button>
                 </form>
-                <div class="mt-4 pt-4 border-t border-zinc-800">
-                    <p class="text-xs text-zinc-400 mb-2 font-semibold">Plantilla Activa:</p>
-                    <div class="space-y-1.5">
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #27272a;">
+                    <p class="text-zinc-400" style="margin-bottom: 0.5rem; font-weight: 600;">Plantilla Activa:</p>
+                    <div>
                         {% for tec in tecnicos %}
-                        <div class="text-xs bg-zinc-950 px-3 py-2 rounded-lg flex justify-between">
-                            <span class="text-zinc-200 font-medium">{{ tec.nombre_completo }}</span>
-                            <span class="text-amber-400 font-mono">User: {{ tec.username }}</span>
+                        <div class="bg-zinc-950" style="display: flex; justify-content: space-between; font-size: 0.75rem;">
+                            <span style="color: #e4e4e7; font-weight: 500;">{{ tec.nombre_completo }}</span>
+                            <span class="text-amber-400" style="font-family: monospace;">User: {{ tec.username }}</span>
                         </div>
                         {% endfor %}
                     </div>
@@ -79,70 +78,85 @@
             </div>
         </div>
 
-        <div class="lg:col-span-8 space-y-5">
-            <div class="flex justify-between items-center">
-                <h2 class="text-lg font-black text-white uppercase tracking-wider">Monitor de Bahías en Tiempo Real</h2>
-                <button onclick="location.reload()" class="text-xs bg-zinc-900 border border-zinc-800 hover:border-zinc-700 px-3 py-1.5 rounded-lg text-zinc-300">Actualizar Datos</button>
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                <h2 style="font-size: 1.1rem; font-weight: 900; text-transform: uppercase;">Monitor de Bahías en Tiempo Real</h2>
+                <button onclick="location.reload()" style="background: #18181b; border: 1px solid #27272a; padding: 0.4rem 0.8rem; border-radius: 0.5rem; color: #d4d4d8; font-size: 0.75rem; cursor: pointer;">Actualizar Datos</button>
             </div>
 
             {% for auto in vehiculos %}
-            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-xl">
-                <div class="flex flex-wrap justify-between items-start gap-2 pb-4 border-b border-zinc-800">
+            <div class="bg-zinc-900">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid #27272a;">
                     <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="font-black text-white text-xl">{{ auto.modelo }}</h3>
-                            <span class="text-xs font-mono bg-zinc-950 text-amber-400 px-2.5 py-0.5 rounded-md border border-zinc-800">{{ auto.placas }}</span>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <h3 style="font-weight: 900; color: #ffffff; font-size: 1.25rem;">{{ auto.modelo }}</h3>
+                            <span class="text-amber-400" style="font-size: 0.75rem; font-family: monospace; background: #09090b; padding: 0.15rem 0.6rem; border-radius: 0.4rem; border: 1px solid #27272a;">{{ auto.placas }}</span>
                         </div>
-                        <p class="text-xs text-zinc-400 mt-1">Propietario: <strong class="text-zinc-200">{{ auto.cliente }}</strong> • Técnico: <strong class="text-amber-400">{{ auto.tecnico.nombre_completo }}</strong></p>
+                        <p class="text-zinc-400" style="margin-top: 0.25rem;">Propietario: <strong style="color: #e4e4e7;">{{ auto.cliente }}</strong> • Técnico: <strong class="text-amber-400">{{ auto.tecnico.nombre_completo }}</strong></p>
                     </div>
-                    <span class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                    <span style="padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid #f59e0b;">
                         {{ auto.estatus }}
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
-                    <div class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-3.5">
-                        <span class="text-[11px] font-bold uppercase text-amber-400 block mb-1">Diagnóstico Encontrado:</span>
-                        <p class="text-xs text-zinc-300">{{ auto.checklist.diagnostico_encontrado or "Pendiente de diagnóstico por el técnico..." }}</p>
+                <div class="grid-cols-2" style="margin: 1rem 0;">
+                    <div class="bg-zinc-950">
+                        <span class="text-amber-400" style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Diagnóstico Encontrado:</span>
+                        <p style="font-size: 0.8rem; color: #d4d4d8;">{{ auto.checklist.diagnostico_encontrado or "Pendiente de diagnóstico por el técnico..." }}</p>
                     </div>
-                    <div class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-3.5">
-                        <span class="text-[11px] font-bold uppercase text-emerald-400 block mb-1">Reparación Realizada:</span>
-                        <p class="text-xs text-zinc-300">{{ auto.checklist.reparacion_realizada or "Sin reparaciones registradas aún..." }}</p>
+                    <div class="bg-zinc-950">
+                        <span class="text-emerald-400" style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 0.25rem;">Reparación Realizada:</span>
+                        <p style="font-size: 0.8rem; color: #d4d4d8;">{{ auto.checklist.reparacion_realizada or "Sin reparaciones registradas aún..." }}</p>
                     </div>
                 </div>
 
-                <details class="group bg-zinc-950/60 border border-zinc-800 rounded-2xl p-3.5">
-                    <summary class="text-xs font-bold text-zinc-300 cursor-pointer list-none flex justify-between items-center">
+                {% if auto.checklist.solicitud_extra %}
+                <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid #f59e0b; border-radius: 1rem; padding: 1rem; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span style="font-size: 0.75rem; font-weight: 800; color: #fbbf24; text-transform: uppercase;">⚠️ Solicitud de Autorización (Piezas / Desarme)</span>
+                        <span style="font-size: 0.7rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 999px;
+                            {% if auto.checklist.estado_autorizacion == 'Autorizado' %}background: rgba(16,185,129,0.2); color: #34d399;
+                            {% elif auto.checklist.estado_autorizacion == 'No Autorizado' %}background: rgba(239,68,68,0.2); color: #f87171;
+                            {% else %}background: rgba(245,158,11,0.25); color: #fbbf24;{% endif %}">
+                            {{ auto.checklist.estado_autorizacion }}
+                        </span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #f4f4f5; margin-bottom: 0.8rem;">{{ auto.checklist.solicitud_extra }}</p>
+                    <form action="/resolver-autorizacion/{{ auto.id }}" method="post" style="display: flex; gap: 0.5rem;">
+<button type="submit" name="decision" value="Autorizado" style="flex: 1; background: #10b981; color: #09090b; font-weight: 800; border: none; padding: 0.5rem; border-radius: 0.6rem; cursor: pointer; font-size: 0.75rem;">✓ AUTORIZAR TRABAJO</button>
+                        <button type="submit" name="decision" value="No Autorizado" style="flex: 1; background: #ef4444; color: #ffffff; font-weight: 800; border: none; padding: 0.5rem; border-radius: 0.6rem; cursor: pointer; font-size: 0.75rem;">✕ NO AUTORIZAR</button>
+                    </form>
+                </div>
+                {% endif %}
+
+                <details style="background: #09090b; border: 1px solid #27272a; border-radius: 0.85rem; padding: 0.85rem;">
+                    <summary style="font-size: 0.75rem; font-weight: bold; color: #d4d4d8; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
                         <span>Ver Hoja de Inspección Multipunto (20 Puntos de Agencia)</span>
-                        <span class="text-amber-500 group-open:rotate-180 transition">▼</span>
+                        <span class="text-amber-500">▼</span>
                     </summary>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] mt-4 pt-3 border-t border-zinc-800">
+                    <div class="grid-cols-4" style="font-size: 0.7rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #27272a;">
                         {% set puntos_resumen = [
                             ('Carrocería', auto.checklist.carroceria_golpes), ('Cristales', auto.checklist.cristales_espejos),
                             ('Luces', auto.checklist.luces_exteriores), ('Limpiadores', auto.checklist.limpiaparabrisas),
-                            ('Tablero', auto.checklist.testigos_tablero), ('Aceite Motor', auto.checklist.aceite_motor),('Anticongelante', auto.checklist.liquido_anticongelante), ('Líq. Frenos', auto.checklist.liquido_frenos),
-('Dir./Transm.', auto.checklist.aceite_direccion_transmision), ('Bandas/Mang.', auto.checklist.bandas_mangueras),
-('Balatas', auto.checklist.balatas_delanteras_traseras), ('Discos', auto.checklist.discos_rotores),
-('Amortiguadores', auto.checklist.amortiguadores_bases), ('Rótulas/Susp.', auto.checklist.rotulas_terminales),
-('Llantas/PSI', auto.checklist.desgaste_presion_llantas), ('Batería', auto.checklist.bateria_voltaje),
-('Alternador', auto.checklist.alternador_carga), ('Escape', auto.checklist.sistema_escape),
-('Aire Acond.', auto.checklist.aire_acondicionado), ('Escáner OBD2', auto.checklist.escaneo_obd2)
-] %}
-{% for label, st in puntos_resumen %}
-
-{{ label }}
-
-{{ st }}
-
-
-{% endfor %}
-
-
-
-{% endfor %}
-</div>
+                            ('Tablero', auto.checklist.testigos_tablero), ('Aceite Motor', auto.checklist.aceite_motor),
+                            ('Anticongelante', auto.checklist.liquido_anticongelante), ('Líq. Frenos', auto.checklist.liquido_frenos),
+                            ('Dir./Transm.', auto.checklist.aceite_direccion_transmision), ('Bandas/Mang.', auto.checklist.bandas_mangueras),
+                            ('Balatas', auto.checklist.balatas_delanteras_traseras), ('Discos', auto.checklist.discos_rotores),
+                            ('Amortiguadores', auto.checklist.amortiguadores_bases), ('Rótulas/Susp.', auto.checklist.rotulas_terminales),
+                            ('Llantas/PSI', auto.checklist.desgaste_presion_llantas), ('Batería', auto.checklist.bateria_voltaje),
+                            ('Alternador', auto.checklist.alternador_carga), ('Escape', auto.checklist.sistema_escape),
+                            ('Aire Acond.', auto.checklist.aire_acondicionado), ('Escáner OBD2', auto.checklist.escaneo_obd2)
+                        ] %}
+                        {% for label, st in puntos_resumen %}
+                        <div style="background: #18181b; border: 1px solid #27272a; padding: 0.4rem 0.6rem; border-radius: 0.5rem; display: flex; justify-content: space-between;">
+                            <span style="color: #a1a1aa;">{{ label }}</span>
+                            <span style="font-weight: bold; color: {% if st == 'Bueno' %}#34d399{% elif st == 'Regular' %}#fbbf24{% elif st == 'Malo' %}#f87171{% else %}#52525b{% endif %};">{{ st }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </details>
             </div>
+            {% endfor %}
         </div>
     </div>
 </body>
