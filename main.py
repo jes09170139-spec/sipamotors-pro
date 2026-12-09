@@ -9,7 +9,6 @@ app = FastAPI(title="SIPAMOTOR'S AGENCY PRO")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
-
 def get_db():
     db = SessionLocal()
     try:
@@ -79,6 +78,14 @@ def crear_orden(modelo: str = Form(...), placas: str = Form(...), kilometraje: s
     db.commit()
     return RedirectResponse(url="/admin-panel", status_code=303)
 
+@app.post("/resolver-autorizacion/{vehiculo_id}")
+def resolver_autorizacion(vehiculo_id: int, decision: str = Form(...), db: Session = Depends(get_db)):
+    check = db.query(Checklist).filter(Checklist.vehiculo_id == vehiculo_id).first()
+    if check:
+        check.estado_autorizacion = decision
+        db.commit()
+    return RedirectResponse(url="/admin-panel", status_code=303)
+
 @app.get("/mi-taller", response_class=HTMLResponse)
 def panel_tecnico(request: Request, db: Session = Depends(get_db)):
     user_id = request.cookies.get("user_id")
@@ -104,6 +111,7 @@ def guardar_checklist(
     alternador_carga: str = Form("Pendiente"), sistema_escape: str = Form("Pendiente"),
     aire_acondicionado: str = Form("Pendiente"), escaneo_obd2: str = Form("Pendiente"),
     diagnostico_encontrado: str = Form(""), reparacion_realizada: str = Form(""),
+    solicitud_extra: str = Form(""),
     db: Session = Depends(get_db)
 ):
     auto = db.query(Vehiculo).filter(Vehiculo.id == vehiculo_id).first()
@@ -132,6 +140,11 @@ def guardar_checklist(
     check.escaneo_obd2 = escaneo_obd2
     check.diagnostico_encontrado = diagnostico_encontrado
     check.reparacion_realizada = reparacion_realizada
+
+    texto_limpio = solicitud_extra.strip()
+    if texto_limpio != check.solicitud_extra:
+        check.solicitud_extra = texto_limpio
+        check.estado_autorizacion = "Pendiente de Autorización" if texto_limpio else "Sin Solicitud"
     
     db.commit()
     return RedirectResponse(url="/mi-taller", status_code=303)
